@@ -76,3 +76,14 @@ lets fix this easily using our lint-fix script
 ```
 npm run lint-fix
 ```
+
+# Visual Studio 2019 ESLINT
+Setting up ESLint in VS2019 is easy. First go to Tools->Options
+
+![Tool->Options menu](https://adonisv79.github.io/bytecommander.com/images/vs2019/tool_options.png)
+
+Locate the Javascript/Typescript section and click the Enable ESLint
+![Enabling ESLint VS2019](https://adonisv79.github.io/bytecommander.com/images/vs2019/enable_eslint.png)
+
+If you use AirBnb eslint style, chances are your indentation uses 2 spaces. so set it in the Tabs section
+![Setting indentations in VS2019](https://adonisv79.github.io/bytecommander.com/images/vs2019/indentions.png)
