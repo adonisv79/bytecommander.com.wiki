@@ -81,10 +81,12 @@ C:\myapp> npm run dev
 Now lets set the code to run express. Go to src/index.ts and change the contents to these
 ```
 import express from 'express'
-import { Express } from 'express'
+import path from 'path'
 
-const app: Express = express();
+const app = express();
 const port = 3000;
+const publicPath = path.join(__dirname, '../public')
+app.use(express.static(publicPath));
 
 // a function to just show hello plus a name
 app.get('/HelloTS', (req, res) => {
@@ -92,12 +94,25 @@ app.get('/HelloTS', (req, res) => {
 });
 
 app.listen(port, () => {
+    console.log(`Serving static files from ${publicPath}`);
     console.log(`Example app listening on port ${port}!`);
 });
 ```
+create a folder named 'public' in the root where we put in our html files, images etc. Note this is optional and is only needed when serving static files. As a sample, create a new index.html file in the folder and encode the following
+```
+<html>
+<head>
+    <title>Express Cheat Sheet</title>
+</head>
+<body>
+    <div>
+        <a href="http://localhost:3000/HelloTS?person=Adonis%20lee%20Villamor">Hello Express</a>
+    </div>
+</body>
+</html>
+```
 run the code by executing the following in the terminal
 ```
-npm run prod
+npm run dev
 ```
-it should now say 'Example app listening on port 3000'. Open your browser and go to the following url
-[Localhost:3000 HellTS test](http://localhost:3000/HelloTS?person=Adonis%20lee%20Villamor). You should get redirected to a page saying "Hello Adonis lee Villamor"
+it should now say 'Example app listening on port 3000'. Open your browser and you should see your index.html page. click the link to be redirected to [Localhost:3000 HellTS test](http://localhost:3000/HelloTS?person=Adonis%20lee%20Villamor). You should now see a page saying "Hello Adonis lee Villamor"
