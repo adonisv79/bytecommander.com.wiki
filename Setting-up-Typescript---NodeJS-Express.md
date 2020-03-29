@@ -67,7 +67,6 @@ and also we would have our tsconfig.json look like the following
   "exclude": [
     "node_modules",
     "coverage",
-    "**/*.test.ts",
     "**/*.spec.ts"
   ]
 }
