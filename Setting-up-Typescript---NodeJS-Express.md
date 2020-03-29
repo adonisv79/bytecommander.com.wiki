@@ -5,10 +5,9 @@ _Note: make sure that you have installed typescript and have added the necessary
 # Installation
 Install the required modules (we are assuming 'typescript' is already installed globally from prev guide)
 ```
-npm i ts-node -g
-npm i express ts-node @types/node @types/express --save-dev
+npm i ts-node express ts-node @types/node @types/express --save-dev
 ```
-* ts-node - allows us to run 'ts' files similar to how we run node files. 'node index.js' can be applied to a typescript file for example 'ts-node index.ts'. This is best installed globally
+* ts-node - allows us to run 'ts' files similar to how we run node files. 'node index.js' can be applied to a typescript file for example 'ts-node index.ts'.
 * express - the express js framework
 * @types/node - node js types
 * @types/express - expressjs types
