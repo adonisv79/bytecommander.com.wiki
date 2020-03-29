@@ -9,6 +9,10 @@ create a '.eslintrc' file in the root of your project and enter the following
   "extends": [ "airbnb", "plugin:@typescript-eslint/recommended" ],
   "parser": "@typescript-eslint/parser",
   "plugins": ["@typescript-eslint"],
+  "env": {
+    "node": true,
+    "amd": true
+  },
   "rules": {
     "semi": ["error", "never"],
     "quotes": [2, "single"]
