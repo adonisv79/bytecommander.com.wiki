@@ -5,7 +5,7 @@ C:\myapp> npm init
 ```
 accept defaults or edit as necessary. then run
 ```
-C:\myapp> npm install -g typescript
+C:\myapp> npm install -D typescript
 ```
 create a new file 'index.ts' under a 'src' folder and enter the following sample
 ```
