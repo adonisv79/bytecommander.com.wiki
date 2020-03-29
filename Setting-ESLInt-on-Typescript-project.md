@@ -8,14 +8,34 @@ create a '.eslintrc' file in the root of your project and enter the following
 {
   "extends": [ "airbnb", "plugin:@typescript-eslint/recommended" ],
   "parser": "@typescript-eslint/parser",
-  "plugins": ["@typescript-eslint"],
+  "plugins": [ "@typescript-eslint" ],
   "env": {
     "node": true,
-    "amd": true
+    "amd": true,
+    "jest": true
+  },
+  "settings": {
+    "import/parsers": {
+      "@typescript-eslint/parser": [ ".ts", ".tsx" ]
+    },
+    "import/resolver": {
+      "node": {
+        "extensions": [ ".js", ".jsx", ".ts", ".tsx" ],
+        "moduleDirectory": [ "node_modules", "src/" ]
+      }
+    }
   },
   "rules": {
-    "semi": ["error", "never"],
-    "quotes": [2, "single"]
+    "import/extensions": [
+      "error",
+      "ignorePackages",
+      {
+        "js": "never",
+        "jsx": "never",
+        "ts": "never",
+        "tsx": "never"
+      }
+    ]
   }
 }
 ```
