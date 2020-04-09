@@ -19,7 +19,8 @@ Run a docker container. This will spawn a run-time instance from an existing ima
 ```
 // run 'docker run --help' for more options
 docker run hello-world
-docker run --name "my-redis" -p 6379:6379 redis:latest
+docker run --name "my-redis" redis:latest
+docker run --name "my-service" -p 3000:3000 -e REDIS_PORT=6379 --link my-redis adonisv79/test-express
 // most common used attributes are -i (enable STDIN) and -t (use TTY or terminal)
 // -- name obviously gives it a name
 // -p assigns an internal (container) port to the machine's actual port.
