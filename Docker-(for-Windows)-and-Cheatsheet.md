@@ -25,9 +25,9 @@ docker run --name "my-redis" -p 6379:6379 redis:latest
 // -p assigns an internal (container) port to the machine's actual port.
 ```
 
-Get list of running containers
+Get list of running containers (add '-a' to list also inactive ones)
 ```
-docker ps -a
+docker ps
 ```
 
 Get IP Address of a running container
@@ -37,13 +37,13 @@ docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}
 
 Renaming docker containers
 ```
-// docker rename {old-name} {new-name}
+// docker rename {container-id or container-name} {new-name}
 docker my-redis redis-sessions
 ```
 
 Start, Stop, Restart
 ```
-// docker {start/stop/restart} {container-name}
+// docker {start/stop/restart} {container-id or container-name}
 docker restart redis-sessions
 ```
 
@@ -64,6 +64,33 @@ docker system prune
 
 remove a specific image
 ```
-// format: docker rmi {ImageID}
+// format: docker rmi {image-id or image-tag}
 docker rmi redis:latest
+```
+
+remove a specific container
+```
+// format: docker rm {container-id or container-name}
+docker rm redis-sessions
+```
+
+Logging
+```
+// format: docker container logs {container-id or container-name}
+docker container logs redis-sessions
+```
+
+Exec (used to execute a command inside a container. but commonly used to go inside a docker image)
+```
+// '-it' is similar to '-i and -t' which stands for interactive mode and allow TTY
+// docker exec -it {container-id or container-name} bash
+docker exec -it my-ubuntu bash
+```
+
+ZIP/Archive by Export. This is useful for saving containers into a local tar file to be distributed or archived and loadeded later.
+```
+// format: docker export --output={filename} {container-id or container-name}
+docker export --output="MyFileName" my-ubuntu
+// format: docker import {path}
+docker import /home/adonisv79/MyFileName
 ```
