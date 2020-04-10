@@ -27,3 +27,12 @@ minikube dashboard
 _REF: [Official Installation guide](https://kubernetes.io/docs/setup/learning-environment/minikube/)_
 
 # Commands
+Get all the nodes in the cluster
+```
+kubectl get nodes
+```
+
+Get all the pods (add "-o wide" to also show IP, Node used, etc)
+```
+kubectl get pods --all-namespaces
+```
