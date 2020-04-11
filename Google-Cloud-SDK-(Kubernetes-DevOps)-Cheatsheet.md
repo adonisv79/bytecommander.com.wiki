@@ -53,9 +53,30 @@ Get details about the cluster
 gcloud container clusters describe {cluster-name}
 ```
 
+Get credentials for a cluster
+```
+gcloud container clusters get-credentials {cluster-name}
+```
+
 ## Container Node Pools (gcloud container node-pools --help)
 List all node pools in a cluster
 ```
 // format: gcloud container node-pools list --cluster={cluster-name}
 gcloud container node-pools list --cluster=sample-cluster
+```
+
+# Kubectl in GCLOUD
+to run kubectl in gcloud, make sure to have installed kubectl
+```
+// first run the following to see if kubectl component is already installed
+gcloud components list
+// if not install it
+gcloud components install kubectl
+// test by running some commands like the following
+kubectl get pods
+
+// NOTE: In case you get the following error. this is because none of the credentials for your specific clusters are loaded for kubernetes
+/* Unable to connect to the server: dial tcp [::1]:8080: connectex: No connection could be made because the target machine actively refused it. */
+/// run the following to fix
+gcloud container clusters get-credentials {cluster-name}
 ```
