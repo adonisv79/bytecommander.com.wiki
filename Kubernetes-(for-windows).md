@@ -66,3 +66,13 @@ Expose a deployment's port
 ```
 kubectl expose deployment {deployment-name} --type=LoadBalancer --port={port-number}
 ```
+
+Drain a node
+```
+kubectl drain {node-name}
+```
+
+Delete the node from the cluster
+```
+kubectl delete nodes {node-name}
+```
