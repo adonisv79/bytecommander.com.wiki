@@ -100,7 +100,7 @@ kind: StorageClass
 metadata:
   name: free-tier-storage
   labels:
-    app: 3e-auth
+    app: s-auth
 provisioner: kubernetes.io/gce-pd
 parameters:
   type: pd-standard
@@ -109,16 +109,16 @@ allowVolumeExpansion: true
 volumeBindingMode: Immediate
 ```
 
-## Persistent volume
+## Persistent volume (make sure path has chmod to allow writes for the container)
 ```
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: 3e-auth-volume
+  name: free-persist-volume
   labels:
-    app: 3e-auth
+    app: s-auth
 spec:
-  storageClassName: manual
+  storageClassName: free-tier-storage
   capacity:
     storage: 5Gi
   accessModes:
@@ -132,11 +132,11 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: 3eauth-pvol-claim
+  name: free-persist-volume-claim
   labels:
-    app: 3e-auth
+    app: s-auth
 spec:
-  storageClassName: manual
+  storageClassName: free-tier-storage
   accessModes:
     - ReadWriteOnce
   resources:
@@ -149,35 +149,56 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: 3e-auth-deployment
+  name: s-auth-deployment
   labels:
-    app: 3e-auth
+    app: s-auth
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: 3e-auth
+      app: s-auth
   template:
     metadata:
-      name: redis-sess-pod
+      name: s-auth-pod
       labels:
-        app: 3e-auth
-        component: redis
+        app: s-auth
     spec:
       containers:
         - name: redis-sess-container
           image: redis:5.0.8
           ports:
             - containerPort: 6379
-          volumeMounts:
-            - name: 3e-auth-volume
-              mountPath: /data/redis
         - name: mongo-users-container
           image: mongo:4.2.5
           ports:
             - containerPort: 27017
       volumes:
-        - name: 3e-auth-volume
+        - name: s-auth-volume
           persistentVolumeClaim:
-            claimName: free-tier-storage
+            claimName: free-persist-volume-claim
+```
+
+## Service (Exposed ports, etc)
+```
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "s-auth-deployment-service"
+  namespace: "default"
+  labels:
+    app: "s-auth"
+spec:
+  selector:
+    app: "s-auth"
+  ports:
+  - name: "6379-to-6379-tcp"
+    protocol: "TCP"
+    port: 6379
+    targetPort: 6379
+  - name: "27017-to-27017-tcp"
+    protocol: "TCP"
+    port: 27017
+    targetPort: 27017
+  type: "LoadBalancer"
+  loadBalancerIP: "35.227.147.98"
 ```
