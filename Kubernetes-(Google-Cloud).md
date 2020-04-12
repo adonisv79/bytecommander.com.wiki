@@ -91,6 +91,10 @@ kubectl get pvc
 # Templates (YAML files)
 you can save these to a local yaml file and run with
 ```
+// create a new managed configuration (make sure everything is ran with this first)
+kubectl create -f {filename}.yaml
+// when you updated your file, you can use the following to update the changes
+// Note; this will error out when the config was not started with 'create'
 kubectl apply -f {filename}.yaml
 ```
 ## Storage Class
