@@ -202,3 +202,16 @@ spec:
   type: "LoadBalancer"
   loadBalancerIP: "35.227.147.98"
 ```
+
+## Secrets
+Note values should use base64 strings so convert them first. ex: here shows 'cGFzc3dvcmQ=' which is just the base64 of the string 'password'
+```
+apiVersion: v1
+kind: Secret
+metadata:
+  name: s-auth-secret
+type: Opaque
+data:
+  REDIS_PASS: cGFzc3dvcmQ=
+  MONGO_PASS: cGFzc3dvcmQ=
+```
