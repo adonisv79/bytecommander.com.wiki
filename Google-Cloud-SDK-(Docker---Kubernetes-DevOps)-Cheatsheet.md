@@ -2,6 +2,12 @@ Note: You must have installed the Google Cloud SDK tool to perform these
 
 # Commands
 
+## Docker registry
+Add Google's Container Registry to your local docker setup
+```
+gcloud auth configure-docker
+```
+
 ## components
 List installed components
 ```
