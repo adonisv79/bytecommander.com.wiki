@@ -15,15 +15,26 @@ Build app for deploy (result will be in 'build' folder
 npm run build
 ```
 
-# Sample App
+# Sample App Template
 ```
-import React, { Component } from 'react'
+import React, { Component } from 'react';
 
-export default class Cam extends Component {
-	render() {
-		return (
-			<div>Hello World</div>
-		);
-	}
+export default class Game extends Component {
+
+  constructor(config, state) {
+    super();
+    console.log('component created');
+  }
+  componentDidMount() {
+    console.log('component mounted');
+  }
+  componentWillUnmount() {
+    console.log('component unmounted');
+  }
+
+  render() {
+    console.log('component rendered');
+    return <h1>Hello World</h1>
+  }
 }
 ```
