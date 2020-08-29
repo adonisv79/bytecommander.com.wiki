@@ -136,3 +136,21 @@ WHERE field2 = (
 
 # DCL (Data Control Language)
 
+
+# TRIGGERS
+`
+DELIMITER $$
+CREATE TRIGGER my_trigger 
+  BEFORE INSERT ON table1
+  FOR EACH ROW BEGIN
+    IF NEW.field1 = 'M' THEN
+      INSERT INTO table2 VALUES('A male record has been inserted on table1 for ' + NEW.field2);
+    ELSEIF NEW.field1 = 'F' THEN
+      INSERT INTO table2 VALUES('A female record has been inserted on table1 for ' + NEW.field2);
+    ELSE
+      INSERT INTO table2 VALUES('A unknown gender record has been inserted on table1 for ' + NEW.field2);
+    END IF;
+  END$$
+DELIMETER;
+`
+
