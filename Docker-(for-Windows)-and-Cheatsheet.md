@@ -31,6 +31,11 @@ Get list of running containers (add '-a' to list also inactive ones)
 docker ps
 ```
 
+Building a docker image
+```
+docker build -t projects/versiontag-1.0.0 .
+```
+
 Get IP Address of a running container
 ```
 docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' redis-sessions
