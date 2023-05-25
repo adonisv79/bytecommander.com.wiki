@@ -40,4 +40,41 @@ const MyComponent: FC<MyComponentProps > = ({ prop1, prop2, children}) => {
   * state Object/Variable - treated as mutable (do not modify directly). This is the storage of the value which in this case is the number 0
   * state setter - this is the funcion to call to set the state Object/Variable. using it forces a re-render of the associated component.
 * the values of useState should be named sensibly with the purpose or content of the state variable while the setter uses the same name preceded by 'set'
-* state can be accessed anywhere but should not be "set" inside of side effects.
+* state can be accessed anywhere but should not be "set" inside of side effects unless handled properly.
+
+** useState
+```
+const [ myState, setMyState] = useState({ x: 20, y: 10})
+
+handleChangeX(newX) {
+  // this function version of "state setter" is used when potential state modifications can be called in sequence.
+  // setState(newX) will not apply if steState(newY) is called as myState at the time each setter is called is the same.
+  setState((currentValue) => { return { { x: newX } , ...currentValue } })
+}
+
+handleChangeY(newY) {
+  setState((currentValue) => { return { { y: newY } , ...currentValue } })
+}
+
+someFunctionality() {
+   ... doing something
+  handleChange(x) = someComputation()
+  handleChange(y) = anotherComputation(x)
+}
+
+```
+
+** useEffect
+```
+useEffect(()=> {
+  let isDisposed = false;
+  slowProcess().then(result => {
+    if (!isDisposed) { // do not apply since a race condition will occur as myState was modified
+      setMyState(result.json)
+    }
+  })
+  return () => { // this function is called when the dependency 'myState' is mdified thus making the older call irrelevant
+    isDisposed = true
+  }
+}, [myState])
+```
