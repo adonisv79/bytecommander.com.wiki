@@ -3,7 +3,7 @@
 ## Basic Functional Component
 
 ``` typescript
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 
 export interface MyComponentProps {
   prop1: string
@@ -13,6 +13,11 @@ export interface MyComponentProps {
 
 const MyComponent: FC<MyComponentProps > = ({ prop1, prop2, children}) => {
   const [ stateVar, setStateVar ] = useState(0)
+  // use useMemo to cache previous results and update only when certain dependencies change
+  let cachedResult = useMemo(() => {
+    return numberToString(prop2)
+  }
+  , [prop2])
   
   useEffect(() => {
     // do something when prop1 changes
@@ -41,8 +46,9 @@ const MyComponent: FC<MyComponentProps > = ({ prop1, prop2, children}) => {
   * state setter - this is the funcion to call to set the state Object/Variable. using it forces a re-render of the associated component.
 * the values of useState should be named sensibly with the purpose or content of the state variable while the setter uses the same name preceded by 'set'
 * state can be accessed anywhere but should not be "set" inside of side effects unless handled properly.
+* useMemo is for further performance optimization. do not use unless needed and has actual impact. If the value often should not change on each render or the computation is really slow, then consider using it.
 
-** useState
+## useState
 ```
 const [ myState, setMyState] = useState({ x: 20, y: 10})
 
@@ -64,12 +70,12 @@ someFunctionality() {
 
 ```
 
-** useEffect
+## useEffect
 ```
 useEffect(()=> {
   let isDisposed = false;
   slowProcess().then(result => {
-    if (!isDisposed) { // do not apply since a race condition will occur as myState was modified
+    if (!isDisposed) { // flag to ensure not to apply older slow processes since a race condition will occur as myState was modified by then
       setMyState(result.json)
     }
   })
