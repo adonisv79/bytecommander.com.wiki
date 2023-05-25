@@ -1,0 +1,43 @@
+# React JS 18+ Cheatsheet
+
+## Basic Functional Component
+
+``` typescript
+import { useState, useEffect } from 'react'
+
+export interface MyComponentProps {
+  prop1: string
+  prop2: number
+  children: any
+}
+
+const MyComponent: FC<MyComponentProps > = ({ prop1, prop2, children}) => {
+  const [ stateVar, setStateVar ] = useState(0)
+  
+  useEffect(() => {
+    // do something when prop1 changes
+    return () => {
+      // do something when the component unmounts
+    }
+  }, [prop1])
+
+  function handleClick() {
+    alert(prop1)
+    setStateVar(stateVar+1)
+  }
+
+  return <>
+    <div>Hello World</div>
+    <div>{children}</div>
+    <div>The number is {prop2} and the string is <button onclick={handleClick}>Clicked {stateVar} times</button>
+    </div>
+  </>
+}
+```
+**Rules:**
+* Functional components should remain pure. it must not modify or control anything outside of it. To do that use effects (look for "side effects")
+* useState hooks returns an array with 2 items.
+  * state Object/Variable - treated as mutable (do not modify directly). This is the storage of the value which in this case is the number 0
+  * state setter - this is the funcion to call to set the state Object/Variable. using it forces a re-render of the associated component.
+* the values of useState should be named sensibly with the purpose or content of the state variable while the setter uses the same name preceded by 'set'
+* state can be accessed anywhere but should not be "set" inside of side effects.
