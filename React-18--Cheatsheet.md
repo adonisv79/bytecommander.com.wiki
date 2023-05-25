@@ -84,3 +84,34 @@ useEffect(()=> {
   }
 }, [myState])
 ```
+
+## "run once" vs "run once on each remount"
+
+run once (but retriggers on each remount)
+```
+function App() {
+  // 🔴 Avoid: Effects with logic that should only ever run once
+  useEffect(() => {
+    loadDataFromLocalStorage();
+    checkAuthToken();
+  }, []);
+  // ...
+}
+```
+
+Run once (even on remount)
+```
+let didInit = false;
+
+function App() {
+  useEffect(() => {
+    if (!didInit) {
+      didInit = true;
+      // ✅ Only runs once per app load
+      loadDataFromLocalStorage();
+      checkAuthToken();
+    }
+  }, []);
+  // ...
+}
+```
